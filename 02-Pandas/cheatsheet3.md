@@ -23,20 +23,30 @@ df.isnull().sum()                       # total missing values
 df.isnull().sum() * 100 / df.shape[0]   # missing percentage
 
 # 2. Check outlier if missing percentage (20 - 30 %)
+import pandas as pd
+from pandas.api.types import is_numeric_dtype
+
 def is_outlier(df: pd.DataFrame, column: str):
+    
+    if not is_numeric_dtype(df[column]):
+        return TypeError
+    
+    if not df[column] in df.columns:
+        return "Column must belong to dataset"
+    
     Q1 = df[column].quantile(0.25)
     Q2 = df[column].median()
     Q3 = df[column].quantile(0.75)
 
     IQR = Q3 - Q1
 
-    upper_limit = Q3 + (IQR * 1.5)
-    lower_limit = Q1 + (IQR * 1.5)
+    lower = Q1 - (1.5 * IQR)
+    upper = Q3 + (1.5 * IQR)
 
-    if len(df.loc[df[column] > upper_limit]) > 0 or len(df.loc[df[column] < lower_limit]) > 0:
-        return True
-    else:
+    if len(df.loc[df[column] > upper]) == 0 or len(df.loc[df[column] < lower]) == 0:
         return False
+    else:
+        return True
 
 if is_outlier(df=df, column=column):
     df[column] = df[column].replace(np.nan, df[column].median())
