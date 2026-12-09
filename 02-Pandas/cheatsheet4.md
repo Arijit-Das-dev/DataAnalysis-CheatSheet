@@ -51,8 +51,14 @@ df.columns = (df.columns
              .str.replace(r'[^A-Za-z0-9_]', '')
 )
 ```
----
 
+```python
+# change position of any column
+col_val = df.pop('column')
+df.insert(loc = int, column='column', value=col_val)
+```
+
+---
 ## Row transformation
 
 ### 1. Edit rows
