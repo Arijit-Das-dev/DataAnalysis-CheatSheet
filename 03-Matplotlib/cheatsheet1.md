@@ -1,9 +1,8 @@
 # MATPLOTLIB
 ---
 
-```
-### Common use cases
 
+### Common use cases
 | X-axis (Independent) | Y-axis (Numerical) | Purpose |
 | :--- | :--- | :--- |
 | Date / Month | Sales | Sales trends |
@@ -11,5 +10,3 @@
 | Days | Temperature | Temperature changes |
 | Months | Profit | Profit trends |
 | Hours | Website traffic | Traffic patterns |
-
-```
