@@ -1,7 +1,6 @@
 # MATPLOTLIB
----
 
-
+## LINE PLOT
 ### Common use cases
 | X-axis (Independent) | Y-axis (Numerical) | Purpose |
 | :--- | :--- | :--- |
@@ -10,3 +9,8 @@
 | Days | Temperature | Temperature changes |
 | Months | Profit | Profit trends |
 | Hours | Website traffic | Traffic patterns |
+
+### Used function
+```python
+plt.plot()
+```
